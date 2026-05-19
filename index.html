@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eurobaròmetre 105 — Primavera 2026</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.9.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f5f5f0;color:#1a1a1a;padding:2rem 1rem}
+.page{max-width:860px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#003399 0%,#0050cc 60%,#1a7fcf 100%);padding:2.5rem 2rem 2rem;border-radius:14px;color:#fff;margin-bottom:2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,204,0,0.12)}
+.hero::after{content:'';position:absolute;left:-40px;bottom:-80px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,204,0,0.2);border:1px solid rgba(255,204,0,0.4);color:#ffcc00;font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px;margin-bottom:1rem;letter-spacing:.5px;text-transform:uppercase}
+.hero h1{font-size:28px;font-weight:600;color:#fff;margin-bottom:.4rem;line-height:1.2;position:relative}
+.hero p{font-size:14px;color:rgba(255,255,255,.75);position:relative}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.5rem;position:relative}
+.hero-stat .n{font-size:22px;font-weight:600;color:#ffcc00}
+.hero-stat .l{font-size:11px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.5px}
+.vdivider{width:1px;background:rgba(255,255,255,.2);align-self:stretch}
+
+.section{margin-bottom:2.5rem}
+.section-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#666;border-left:3px solid #ffcc00;padding-left:10px;margin-bottom:1.25rem}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:1.5rem}
+.kpi{background:#fff;border:0.5px solid #e0e0d8;border-radius:10px;padding:1rem;text-align:center}
+.kpi .n{font-size:28px;font-weight:600;line-height:1}
+.kpi .l{font-size:12px;color:#666;margin-top:6px;line-height:1.4}
+.kpi.blue .n{color:#185FA5}
+.kpi.gold .n{color:#BA7517}
+.kpi.green .n{color:#3B6D11}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:560px){.two-col{grid-template-columns:1fr}}
+
+.chart-card{background:#fff;border:0.5px solid #e0e0d8;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.chart-title{font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:.2rem}
+.chart-sub{font-size:12px;color:#888;margin-bottom:1rem}
+.chart-wrap{position:relative;width:100%}
+
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;font-size:12px;color:#555}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend .dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+.highlight-box{background:#e8f0fb;border:0.5px solid #b5d4f4;border-radius:10px;padding:1rem;margin-bottom:1rem}
+.highlight-box p{font-size:13px;color:#0C447C;line-height:1.65}
+
+.es-badge{display:inline-block;background:#c60b1e;color:#fff;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;margin-right:4px;letter-spacing:.4px}
+.eu-badge{display:inline-block;background:#003399;color:#fff;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;margin-right:4px;letter-spacing:.4px}
+
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.bar-label{font-size:12px;color:#555;width:150px;flex-shrink:0;line-height:1.3}
+.bar-track{flex:1;background:#f0f0ea;border-radius:4px;height:8px;position:relative}
+.bar-fill{height:8px;border-radius:4px;position:absolute;left:0;top:0}
+.bar-val{font-size:12px;font-weight:600;width:34px;text-align:right;flex-shrink:0}
+
+.tabs{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.tab{background:#f0f0ea;border:0.5px solid #ddd;border-radius:8px;padding:6px 14px;font-size:12px;cursor:pointer;color:#555;transition:all .15s}
+.tab.active{background:#003399;color:#fff;border-color:#003399}
+.tab:hover:not(.active){background:#e0e0d8}
+
+.ucr-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid #eee}
+.ucr-row:last-child{border-bottom:none}
+.ucr-icon{font-size:18px;width:28px;text-align:center;flex-shrink:0;color:#555}
+.ucr-label{flex:1;font-size:13px;color:#444}
+.ucr-bars{display:flex;flex-direction:column;gap:4px;width:200px;flex-shrink:0}
+.ucr-bar-row{display:flex;align-items:center;gap:6px;font-size:11px}
+.ucr-bar-track{flex:1;background:#f0f0ea;border-radius:3px;height:6px;position:relative}
+.ucr-bar-fill{height:6px;border-radius:3px;position:absolute;left:0;top:0}
+
+.footer-note{background:#f0f0ea;border-radius:8px;padding:1rem;margin-top:.5rem;text-align:center;font-size:11px;color:#888;font-style:italic}
+
+@media(max-width:480px){
+  .bar-label{width:110px;font-size:11px}
+  .ucr-bars{width:160px}
+  .hero h1{font-size:22px}
+  .kpi .n{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hero">
+  <div class="hero-badge"><i class="ti ti-chart-bar"></i> Eurobaròmetre Estàndard</div>
+  <h1>Primavera 2026 &mdash; Edició 105</h1>
+  <p>L'opinió pública europea en un moment de tensions geopolítiques globals</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><div class="n">26.415</div><div class="l">entrevistes UE-27</div></div>
+    <div class="vdivider"></div>
+    <div class="hero-stat"><div class="n">1.005</div><div class="l">entrevistes a ES</div></div>
+    <div class="vdivider"></div>
+    <div class="hero-stat"><div class="n">27</div><div class="l">estats membres</div></div>
+    <div class="vdivider"></div>
+    <div class="hero-stat"><div class="n">Mar–Abr 2026</div><div class="l">treball de camp</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Resum executiu — UE-27</div>
+  <div class="kpi-grid">
+    <div class="kpi blue"><div class="n">51%</div><div class="l">Confia en la UE<br><span style="color:#185FA5;font-size:10px">▲ +3pp vs tardor 25</span></div></div>
+    <div class="kpi gold"><div class="n">75%</div><div class="l">Se sent ciutadà/na de la UE</div></div>
+    <div class="kpi green"><div class="n">74%</div><div class="l">Creu que el seu país s'ha beneficiat de la UE</div></div>
+    <div class="kpi blue"><div class="n">81%</div><div class="l">Suport a defensa i seguretat comunes</div></div>
+    <div class="kpi gold"><div class="n">73%</div><div class="l">Veu la UE com a força estabilitzadora</div></div>
+    <div class="kpi green"><div class="n">76%</div><div class="l">Suport al manteniment de l'ajuda a Ucraïna</div></div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="chart-card">
+    <div class="chart-title">Imatge de la UE</div>
+    <div class="chart-sub">Percepció general — UE-27 vs ES</div>
+    <div class="legend">
+      <span><span class="dot" style="background:#185FA5"></span>UE-27</span>
+      <span><span class="dot" style="background:#c60b1e"></span>ES</span>
+    </div>
+    <div class="chart-wrap" style="height:180px">
+      <canvas id="imgChart" role="img" aria-label="Imatge de la UE: positiva 45% UE, 43% ES; neutral 35% UE, 37% ES; negativa 19% UE, 19% ES">Positiva: 45% (UE), 43% (ES). Neutral: 35% (UE), 37% (ES). Negativa: 19% (UE), 19% (ES).</canvas>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-title">Optimisme sobre el futur de la UE</div>
+    <div class="chart-sub">% optimista vs pessimista</div>
+    <div class="legend">
+      <span><span class="dot" style="background:#3B6D11"></span>Optimista</span>
+      <span><span class="dot" style="background:#A32D2D"></span>Pessimista</span>
+    </div>
+    <div class="chart-wrap" style="height:180px">
+      <canvas id="optChart" role="img" aria-label="Optimisme: UE 60% optimista, ES 61% optimista">UE: 60% optimista, 37% pessimista. ES: 61% optimista, 36% pessimista.</canvas>
+    </div>
+  </div>
+</div>
+
+<div class="chart-card">
+  <div class="chart-title">Confiança en institucions</div>
+  <div class="chart-sub">% que tendeix a confiar — comparativa UE-27 vs ES</div>
+  <div class="legend">
+    <span><span class="dot" style="background:#185FA5"></span>UE-27</span>
+    <span><span class="dot" style="background:#c60b1e"></span>ES</span>
+  </div>
+  <div class="chart-wrap" style="height:180px">
+    <canvas id="trustChart" role="img" aria-label="Confiança institucions UE-27 vs ES">Confiança a la UE: 51% (UE) i 47% (ES). En el govern nacional: 37% i 34%. En el parlament nacional: 37% i 26%.</canvas>
+  </div>
+</div>
+
+<div class="section" style="margin-top:1rem">
+  <div class="section-title">Principals preocupacions</div>
+  <div class="tabs">
+    <div class="tab active" onclick="showConcern('eu',this)">Problemes de la UE</div>
+    <div class="tab" onclick="showConcern('nat',this)">Problemes nacionals</div>
+  </div>
+  <div id="concern-eu" class="chart-card">
+    <div class="chart-title">Dos problemes principals de la UE (màx. 2 respostes)</div>
+    <div class="chart-sub">% — Barra blava = UE-27 | Barra vermella = ES</div>
+    <div id="bars-eu"></div>
+  </div>
+  <div id="concern-nat" class="chart-card" style="display:none">
+    <div class="chart-title">Dos problemes principals del país (màx. 2 respostes)</div>
+    <div class="chart-sub">% — Barra blava = UE-27 | Barra vermella = ES</div>
+    <div id="bars-nat"></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Focus Espanya (ES) — Diferències clau</div>
+  <div class="highlight-box">
+    <p><strong>L'habitatge, la gran singularitat espanyola:</strong> el <strong>39%</strong> dels espanyols el cita entre les dues principals preocupacions nacionals, enfront del <strong>13%</strong> de la UE. Aquesta bretxa es repeteix en prioritats pressupostàries (55% ES vol gastar en habitatge vs. 26% UE) i en accions amb més impacte (37% ES vs. 16% UE).</p>
+  </div>
+  <div class="two-col">
+    <div class="chart-card">
+      <div class="chart-title">Situació econòmica nacional</div>
+      <div class="chart-sub">% "bona" o "dolenta"</div>
+      <div class="legend">
+        <span><span class="dot" style="background:#3B6D11"></span>Bona</span>
+        <span><span class="dot" style="background:#A32D2D"></span>Dolenta</span>
+      </div>
+      <div class="chart-wrap" style="height:180px">
+        <canvas id="econChart" role="img" aria-label="Situació econòmica nacional: UE 38% bona, ES 34% bona">Economia nacional: UE bona 38%, dolenta 60%. ES: bona 34%, dolenta 65%.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Expectatives econòmiques (12 mesos)</div>
+      <div class="chart-sub">% per a la situació econòmica del país</div>
+      <div class="legend">
+        <span><span class="dot" style="background:#3B6D11"></span>Millor</span>
+        <span><span class="dot" style="background:#888780"></span>Igual</span>
+        <span><span class="dot" style="background:#A32D2D"></span>Pitjor</span>
+      </div>
+      <div class="chart-wrap" style="height:180px">
+        <canvas id="expChart" role="img" aria-label="Expectatives econòmiques UE vs ES">Expectatives UE: millor 16%, igual 37%, pitjor 44%. ES: millor 18%, igual 42%, pitjor 38%.</canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Ucraïna — Suport a les mesures de la UE</div>
+  <div class="chart-card">
+    <div class="chart-title">Acord amb les accions de la UE (% "d'acord")</div>
+    <div class="chart-sub">Comparativa UE-27 vs ES</div>
+    <div style="margin-top:.5rem">
+      <div class="ucr-row">
+        <div class="ucr-icon"><i class="ti ti-home-heart"></i></div>
+        <div class="ucr-label">Acollida de persones que fugen de la guerra</div>
+        <div class="ucr-bars">
+          <div class="ucr-bar-row"><span class="eu-badge">UE</span><div class="ucr-bar-track"><div class="ucr-bar-fill" style="width:80%;background:#185FA5"></div></div><span style="font-size:11px;font-weight:600;width:28px;text-align:right">80%</span></div>
+          <div class="ucr-bar-row"><span class="es-badge">ES</span><div class="ucr-bar-track"><div class="ucr-bar-fill" style="width:91%;background:#c60b1e"></div></div><span style="font-size:11px;font-weight:600;width:28px;text-align:right">91%</span></div>
+        </div>
+      </div>
+      <div class="ucr-row">
+        <div class="ucr-icon"><i class="ti ti-currency-euro"></i></div>
+        <div class="ucr-label">Suport financer i humanitari</div>
+        <div class="ucr-bars">
+          <div class="ucr-bar-row"><span class="eu-badge">UE</span><div class="ucr-bar-track"><div class="ucr-bar-fill" style="width:75%;background:#185FA5"></div></div><span style="font-size:11px;font-weight:600;width:28px;text-align:right">75%</span></div>
+          <div class="ucr-bar-row"><span class="es-badge">ES</span><div class="ucr-bar-track"><div class="ucr-bar-fill" style="width:85%;background:#c60b1e"></div></div><span style="font-size:11px;font-weight:600;width:28px;text-align:right">85%</span></div>
+        </div>
+      </div>
+      <div class="ucr-row">
+        <div class="ucr-icon"><i class="ti ti-ban"></i></div>
+        <div class="ucr-label">Sancions econòmiques a Rússia</div>
+        <div class="ucr-bars">
+          <div class="ucr-bar-row"><span class="eu-badge">UE</span><div class="ucr-bar-track"><div class="ucr-bar-fill" style="width:70%;background:#185FA5"></div></div><span style="font-size:11px;font-weight:600;width:28px;text-align:right">70%</span></div>
+          <div class="ucr-bar-row"><span class="es-badge">ES</span><div class="ucr-bar-track"><div class="ucr-bar-fill" style="width:70%;background:#c60b1e"></div></div><span style="font-size:11px;font-weight:600;width:28px;text-align:right">70%</span></div>
+        </div>
+      </div>
+      <div class="ucr-row">
+        <div class="ucr-icon"><i class="ti ti-flag"></i></div>
+        <div class="ucr-label">Estatus de candidat a la UE per a Ucraïna</div>
+        <div class="ucr-bars">
+          <div class="ucr-bar-row"><span class="eu-badge">UE</span><div class="ucr-bar-track"><div class="ucr-bar-fill" style="width:57%;background:#185FA5"></div></div><span style="font-size:11px;font-weight:600;width:28px;text-align:right">57%</span></div>
+          <div class="ucr-bar-row"><span class="es-badge">ES</span><div class="ucr-bar-track"><div class="ucr-bar-fill" style="width:74%;background:#c60b1e"></div></div><span style="font-size:11px;font-weight:600;width:28px;text-align:right">74%</span></div>
+        </div>
+      </div>
+      <div class="ucr-row">
+        <div class="ucr-icon"><i class="ti ti-shield"></i></div>
+        <div class="ucr-label">Finançament de material militar</div>
+        <div class="ucr-bars">
+          <div class="ucr-bar-row"><span class="eu-badge">UE</span><div class="ucr-bar-track"><div class="ucr-bar-fill" style="width:56%;background:#185FA5"></div></div><span style="font-size:11px;font-weight:600;width:28px;text-align:right">56%</span></div>
+          <div class="ucr-bar-row"><span class="es-badge">ES</span><div class="ucr-bar-track"><div class="ucr-bar-fill" style="width:55%;background:#c60b1e"></div></div><span style="font-size:11px;font-weight:600;width:28px;text-align:right">55%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Pressupost de la UE — Prioritats de despesa</div>
+  <div class="chart-card">
+    <div class="chart-title">On voldries gastar el pressupost de la UE? (màx. 4 respostes)</div>
+    <div class="chart-sub">% — diferències marcades en habitatge i ocupació</div>
+    <div class="legend">
+      <span><span class="dot" style="background:#c60b1e"></span>ES</span>
+      <span><span class="dot" style="background:#185FA5"></span>UE-27</span>
+    </div>
+    <div class="chart-wrap" style="height:340px">
+      <canvas id="budgetChart" role="img" aria-label="Prioritats pressupost UE vs ES">Prioritats ES vs UE: ocupació/salut 63% vs 41%; habitatge 55% vs 26%; educació 44% vs 33%; seguretat/defensa 23% vs 38%.</canvas>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Seguretat digital</div>
+  <div class="two-col">
+    <div class="chart-card">
+      <div class="chart-title">Eliminen continguts nocius?</div>
+      <div class="chart-sub">% "sí" / "no" — grans plataformes</div>
+      <div class="legend">
+        <span><span class="dot" style="background:#185FA5"></span>UE Sí</span>
+        <span><span class="dot" style="background:rgba(24,95,165,.2)"></span>UE No</span>
+        <span><span class="dot" style="background:#c60b1e"></span>ES Sí</span>
+        <span><span class="dot" style="background:rgba(198,11,30,.2)"></span>ES No</span>
+      </div>
+      <div class="chart-wrap" style="height:160px">
+        <canvas id="dig1Chart" role="img" aria-label="Eliminen continguts nocius: UE 46% sí, 48% no; ES 41% sí, 54% no">UE: 46% sí, 48% no. ES: 41% sí, 54% no.</canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Protegeixen drets dels usuaris?</div>
+      <div class="chart-sub">% "sí" / "no" — grans plataformes</div>
+      <div class="legend">
+        <span><span class="dot" style="background:#185FA5"></span>UE Sí</span>
+        <span><span class="dot" style="background:rgba(24,95,165,.2)"></span>UE No</span>
+        <span><span class="dot" style="background:#c60b1e"></span>ES Sí</span>
+        <span><span class="dot" style="background:rgba(198,11,30,.2)"></span>ES No</span>
+      </div>
+      <div class="chart-wrap" style="height:160px">
+        <canvas id="dig2Chart" role="img" aria-label="Protegeixen drets usuaris: UE 51% sí, 43% no; ES 43% sí, 52% no">UE: 51% sí, 43% no. ES: 43% sí, 52% no.</canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">
+  Font: Standard Eurobaròmetre 105, Primavera 2026. Comissió Europea.<br>
+  Treball de camp: 12 març – 5 abril 2026 (UE-27) | 12–31 març 2026 (ES). UE-27: 26.415 entrevistes; ES: 1.005 entrevistes.
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const EU='#185FA5',ES='#c60b1e';
+const EU_L='rgba(24,95,165,.15)',ES_L='rgba(198,11,30,.12)';
+const gridC='rgba(0,0,0,.07)',tickC='rgba(0,0,0,.45)';
+const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:gridC},ticks:{color:tickC,font:{size:11}}},y:{grid:{color:gridC},ticks:{color:tickC,font:{size:11}}}}};
+
+new Chart(document.getElementById('imgChart'),{type:'bar',data:{labels:['Positiva','Neutral','Negativa'],datasets:[{label:'UE-27',data:[45,35,19],backgroundColor:EU,borderRadius:4},{label:'ES',data:[43,37,19],backgroundColor:ES,borderRadius:4}]},options:{...base,scales:{x:{...base.scales.x},y:{...base.scales.y,max:60,ticks:{color:tickC,font:{size:11},callback:v=>v+'%'}}}}});
+
+new Chart(document.getElementById('optChart'),{type:'bar',data:{labels:['UE-27','ES'],datasets:[{label:'Optimista',data:[60,61],backgroundColor:'#3B6D11',borderRadius:4},{label:'Pessimista',data:[37,36],backgroundColor:'#A32D2D',borderRadius:4}]},options:{...base,scales:{x:{...base.scales.x},y:{...base.scales.y,max:80,ticks:{color:tickC,font:{size:11},callback:v=>v+'%'}}}}});
+
+new Chart(document.getElementById('trustChart'),{type:'bar',data:{labels:['Unió Europea','Govern nacional','Parlament nacional'],datasets:[{label:'UE-27',data:[51,37,37],backgroundColor:EU,borderRadius:4},{label:'ES',data:[47,34,26],backgroundColor:ES,borderRadius:4}]},options:{...base,scales:{x:{...base.scales.x},y:{...base.scales.y,max:70,ticks:{color:tickC,font:{size:11},callback:v=>v+'%'}}}}});
+
+new Chart(document.getElementById('econChart'),{type:'bar',data:{labels:['UE-27','ES'],datasets:[{label:'Bona',data:[38,34],backgroundColor:'#3B6D11',borderRadius:4},{label:'Dolenta',data:[60,65],backgroundColor:'#A32D2D',borderRadius:4}]},options:{...base,scales:{x:{...base.scales.x},y:{...base.scales.y,max:80,ticks:{color:tickC,font:{size:11},callback:v=>v+'%'}}}}});
+
+new Chart(document.getElementById('expChart'),{type:'bar',data:{labels:['UE-27','ES'],datasets:[{label:'Millor',data:[16,18],backgroundColor:'#3B6D11',borderRadius:4},{label:'Igual',data:[37,42],backgroundColor:'#888780',borderRadius:4},{label:'Pitjor',data:[44,38],backgroundColor:'#A32D2D',borderRadius:4}]},options:{...base,scales:{x:{...base.scales.x},y:{...base.scales.y,max:60,ticks:{color:tickC,font:{size:11},callback:v=>v+'%'}}}}});
+
+new Chart(document.getElementById('budgetChart'),{type:'bar',data:{labels:['Ocupació/salut pública','Habitatge','Educació/joventut/cultura','Canvi climàtic','Agricultura','Seguretat i defensa','Recerca científica'],datasets:[{label:'ES',data:[63,55,44,16,24,23,25],backgroundColor:ES,borderRadius:4},{label:'UE-27',data:[41,26,33,27,26,38,23],backgroundColor:EU,borderRadius:4}]},options:{...base,indexAxis:'y',scales:{x:{...base.scales.x,max:80,ticks:{color:tickC,font:{size:11},callback:v=>v+'%'}},y:{...base.scales.y,ticks:{color:tickC,font:{size:11}}}}}});
+
+new Chart(document.getElementById('dig1Chart'),{type:'doughnut',data:{labels:['UE Sí','UE No','ES Sí','ES No'],datasets:[{data:[46,48,41,54],backgroundColor:[EU,EU_L,ES,ES_L],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.label+': '+ctx.raw+'%'}}}}});
+
+new Chart(document.getElementById('dig2Chart'),{type:'doughnut',data:{labels:['UE Sí','UE No','ES Sí','ES No'],datasets:[{data:[51,43,43,52],backgroundColor:[EU,EU_L,ES,ES_L],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.label+': '+ctx.raw+'%'}}}}});
+
+const euConcerns=[['Conflicte a l\'Orient Mitjà',25,30],['Situació internacional',23,22],['Invasió russa a Ucraïna',20,14],['Pujada de preus/inflació',17,18],['Subministrament energètic',15,12],['Seguretat i defensa',15,11],['Immigració',14,16],['Situació econòmica',13,13]];
+const natConcerns=[['Habitatge',13,39],['Pujada de preus/inflació',36,32],['Situació econòmica',18,17],['Situació internacional',14,11],['Conflicte a l\'Orient Mitjà',13,11],['Seguretat i defensa',12,6],['Immigració',11,11],['Salut',11,15],['Atur',8,12]];
+
+function renderBars(data,container){
+  const mx=Math.max(...data.flatMap(d=>[d[1],d[2]]));
+  container.innerHTML=data.map(([l,u,e])=>`
+    <div class="bar-row"><div class="bar-label">${l}</div>
+      <div style="flex:1">
+        <div class="bar-row" style="margin-bottom:4px">
+          <span class="eu-badge">UE</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${(u/mx*100).toFixed(1)}%;background:#185FA5"></div></div>
+          <div class="bar-val" style="color:#185FA5">${u}%</div>
+        </div>
+        <div class="bar-row" style="margin-bottom:0">
+          <span class="es-badge">ES</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${(e/mx*100).toFixed(1)}%;background:#c60b1e"></div></div>
+          <div class="bar-val" style="color:#c60b1e">${e}%</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+renderBars(euConcerns,document.getElementById('bars-eu'));
+renderBars(natConcerns,document.getElementById('bars-nat'));
+
+function showConcern(type,el){
+  document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('concern-eu').style.display=type==='eu'?'block':'none';
+  document.getElementById('concern-nat').style.display=type==='nat'?'block':'none';
+}
+</script>
+</body>
+</html>
